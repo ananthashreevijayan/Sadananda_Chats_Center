@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sadananda Chats Center — Bangarpete Chaats Since 1991</title>
+<meta name="description" content="Sadananda Chats Center — authentic Bangarpete-style chaats, churmuri, masala bites & sandwiches since 1991.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Baloo+Tamma+2:wght@500;600;700;800&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-black:#1b0608;
+    --bg-maroon:#380a10;
+    --bg-maroon-2:#4c0f16;
+    --panel:#4a1017;
+    --panel-light:#5c141b;
+    --gold:#f0b90b;
+    --gold-light:#ffd863;
+    --red:#d5342a;
+    --red-deep:#a8241d;
+    --cream:#f8ecd2;
+    --cream-dim:#d9bd92;
+    --white:#fffaf0;
+    --font-en-display:'Baloo 2', sans-serif;
+    --font-kn-display:'Baloo Tamma 2', sans-serif;
+    --font-body:'Poppins', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(ellipse at 20% -10%, rgba(213,52,42,0.18), transparent 45%),
+      radial-gradient(ellipse at 90% 10%, rgba(240,185,11,0.10), transparent 40%),
+      linear-gradient(180deg, var(--bg-black) 0%, var(--bg-maroon) 45%, var(--bg-black) 100%);
+    color:var(--cream);
+    font-family:var(--font-body);
+    overflow-x:hidden;
+  }
+  body.lang-kn [data-en], body.lang-en [data-kn]{display:none;}
+  body.lang-kn [data-kn]{display:inline;}
+  body.lang-kn .kn-block, body.lang-en .en-block{display:block;}
+  body.lang-kn .en-block, body.lang-en .kn-block{display:none;}
+  body.lang-kn
+  body.lang-kn h1, body.lang-kn h2, body.lang-kn h3, body.lang-kn .menu-item, body.lang-kn .ribbon span{
+    font-family:var(--font-kn-display);
+  }
+  h1,h2,h3{font-family:var(--font-en-display); font-weight:700; letter-spacing:.3px;}
+  a{color:inherit; text-decoration:none;}
+  img{display:block; max-width:100%;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  ::selection{background:var(--gold); color:var(--bg-black);}
+
+  /* texture overlay */
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:1; opacity:.05; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(22,5,7,0.85); backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(240,185,11,0.18);
+  }
+  .navbar{display:flex; align-items:center; justify-content:space-between; padding:12px 24px; max-width:1180px; margin:0 auto;}
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand img{width:52px; height:52px; border-radius:50%; box-shadow:0 0 0 3px var(--gold), 0 4px 14px rgba(0,0,0,.5);}
+  .brand-text{line-height:1.05;}
+  .brand-text strong{display:block; font-family:var(--font-en-display); font-size:1.05rem; color:var(--gold-light);}
+  .brand-text span{font-size:.68rem; letter-spacing:2px; color:var(--cream-dim); text-transform:uppercase;}
+  nav.links{display:flex; align-items:center; gap:28px;}
+  nav.links a{font-size:.92rem; font-weight:500; color:var(--cream-dim); position:relative; padding:4px 0;}
+  nav.links a:hover{color:var(--gold-light);}
+  nav.links a::after{content:''; position:absolute; left:0; bottom:-2px; width:0; height:2px; background:var(--gold); transition:width .25s ease;}
+  nav.links a:hover::after{width:100%;}
+  .nav-actions{display:flex; align-items:center; gap:14px;}
+  .lang-toggle{
+    display:flex; background:var(--panel); border:1px solid rgba(240,185,11,.35); border-radius:999px; padding:3px; gap:2px;
+  }
+  .lang-toggle button{
+    border:none; background:transparent; color:var(--cream-dim); font-family:var(--font-en-display);
+    font-size:.78rem; padding:6px 12px; border-radius:999px; cursor:pointer; transition:all .2s ease;
+  }
+  .lang-toggle button.active{background:var(--gold); color:var(--bg-black); font-weight:700;}
+  .call-btn{
+    background:linear-gradient(135deg, var(--red), var(--red-deep)); color:var(--white); padding:9px 18px;
+    border-radius:999px; font-weight:600; font-size:.86rem; display:flex; align-items:center; gap:7px;
+    box-shadow:0 4px 14px rgba(213,52,42,.35); white-space:nowrap;
+  }
+  .call-btn:hover{filter:brightness(1.1);}
+  .burger{display:none; background:none; border:none; color:var(--gold); font-size:1.6rem; cursor:pointer;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; padding:74px 24px 90px; text-align:center; overflow:hidden;
+  }
+  .hero::before{
+    content:''; position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(240,185,11,0.14), transparent 55%);
+    z-index:0;
+  }
+  .splash{position:absolute; opacity:.15; filter:blur(0px);}
+  .hero-inner{position:relative; z-index:2; max-width:760px; margin:0 auto;}
+  .medallion{
+    width:150px; height:150px; margin:0 auto 22px; position:relative;
+  }
+  .medallion img{
+    width:100%; height:100%; border-radius:50%; box-shadow:0 0 0 6px var(--gold), 0 0 0 9px var(--bg-black), 0 18px 46px rgba(0,0,0,.55);
+  }
+  .est-badge{
+    position:absolute; bottom:-10px; right:-14px; background:var(--red); color:var(--white);
+    font-family:var(--font-en-display); font-size:.62rem; letter-spacing:1px; text-align:center;
+    width:56px; height:56px; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    box-shadow:0 4px 12px rgba(0,0,0,.5); border:2px solid var(--gold-light); transform:rotate(12deg);
+    animation:spin-slow 16s linear infinite;
+  }
+  @keyframes spin-slow{ from{transform:rotate(12deg);} to{transform:rotate(372deg);} }
+  .est-badge b{font-size:.92rem; line-height:1;}
+  .eyebrow-ribbon{
+    display:inline-block; background:var(--gold); color:var(--bg-black); font-family:var(--font-en-display);
+    font-weight:700; font-size:.78rem; letter-spacing:2px; text-transform:uppercase; padding:6px 22px;
+    border-radius:3px; position:relative; margin-bottom:18px;
+  }
+  .eyebrow-ribbon::before, .eyebrow-ribbon::after{
+    content:''; position:absolute; top:0; width:0; height:0; border-top:15px solid var(--gold-light);
+  }
+  h1.title{
+    font-size:clamp(2.4rem, 6vw, 4.1rem); color:var(--white); line-height:1.05; margin-bottom:14px;
+    text-shadow:0 4px 24px rgba(0,0,0,.5);
+  }
+  h1.title .hi{color:var(--gold-light);}
+  .tagline{font-size:1.08rem; color:var(--cream-dim); max-width:520px; margin:0 auto 32px; font-weight:300;}
+  .hero-ctas{display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-bottom:38px;}
+  .btn{
+    padding:13px 28px; border-radius:999px; font-weight:600; font-size:.95rem; display:inline-flex; align-items:center; gap:8px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:linear-gradient(135deg, var(--gold-light), var(--gold)); color:var(--bg-black); box-shadow:0 8px 22px rgba(240,185,11,.3);}
+  .btn-outline{border:1.5px solid var(--gold); color:var(--gold-light);}
+  .stat-row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+  .stat-chip{
+    background:rgba(240,185,11,.08); border:1px solid rgba(240,185,11,.28); padding:12px 20px; border-radius:14px; min-width:110px;
+  }
+  .stat-chip b{display:block; font-family:var(--font-en-display); font-size:1.5rem; color:var(--gold-light);}
+  .stat-chip span{font-size:.72rem; color:var(--cream-dim); letter-spacing:.5px; text-transform:uppercase;}
+
+  /* ---------- SECTION HEADERS (ribbon banner, from the real menu board) ---------- */
+  .section{padding:80px 24px;}
+  .section-head{text-align:center; margin-bottom:46px;}
+  .ribbon{
+    display:inline-flex; align-items:center; gap:10px; background:linear-gradient(180deg, var(--gold-light), var(--gold));
+    color:var(--bg-black); font-family:var(--font-en-display); font-weight:700; font-size:1.15rem;
+    padding:11px 34px; position:relative; box-shadow:0 6px 18px rgba(0,0,0,.4);
+    clip-path:polygon(2% 0, 98% 0, 100% 50%, 98% 100%, 2% 100%, 0 50%);
+  }
+  .section-sub{color:var(--cream-dim); font-size:.92rem; margin-top:14px; max-width:480px; margin-left:auto; margin-right:auto;}
+
+  /* ---------- ABOUT ---------- */
+  .about{
+    background:var(--panel); border-radius:26px; margin:0 24px; padding:56px 40px;
+    display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;
+    border:1px solid rgba(240,185,11,.15);
+  }
+  .about img{border-radius:18px; box-shadow:0 20px 50px rgba(0,0,0,.5); width:100%; height:340px; object-fit:cover;}
+  .about h2{font-size:1.9rem; color:var(--gold-light); margin-bottom:16px;}
+  .about p{color:var(--cream-dim); line-height:1.75; margin-bottom:14px; font-size:.98rem;}
+  .about .sign{font-family:var(--font-en-display); color:var(--gold); font-size:1.05rem; margin-top:18px;}
+
+  /* ---------- MENU ---------- */
+  .menu-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:26px;}
+  .menu-card{
+    background:linear-gradient(180deg, var(--panel-light), var(--panel));
+    border:1px solid rgba(240,185,11,.18); border-radius:20px; overflow:hidden;
+    box-shadow:0 14px 34px rgba(0,0,0,.35); transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .menu-card:hover{transform:translateY(-4px); box-shadow:0 20px 44px rgba(0,0,0,.5);}
+  .menu-card-head{
+    background:linear-gradient(180deg, var(--gold-light), var(--gold)); color:var(--bg-black);
+    padding:14px 22px; font-family:var(--font-en-display); font-weight:700; font-size:1.05rem;
+    display:flex; align-items:center; gap:10px;
+    clip-path:polygon(0 0, 100% 0, 97% 100%, 3% 100%);
+  }
+  .menu-card-head .ic{font-size:1.2rem;}
+  .menu-items{padding:20px 22px 26px; display:flex; flex-wrap:wrap; gap:10px;}
+  .menu-item{
+    background:rgba(0,0,0,.22); border:1px solid rgba(240,185,11,.15); color:var(--cream);
+    padding:8px 14px; border-radius:999px; font-size:.86rem; font-weight:500;
+  }
+  body.lang-kn .menu-item{font-size:.88rem;}
+
+  /* ---------- GALLERY ---------- */
+  .gallery-grid{
+    columns:4 260px; column-gap:16px;
+  }
+  .gallery-grid figure{
+    break-inside:avoid; margin:0 0 16px; border-radius:16px; overflow:hidden; position:relative; cursor:pointer;
+    border:1px solid rgba(240,185,11,.18); box-shadow:0 10px 26px rgba(0,0,0,.35);
+  }
+  .gallery-grid img{width:100%; display:block; transition:transform .4s ease;}
+  .gallery-grid figure:hover img{transform:scale(1.06);}
+  .gallery-grid figcaption{
+    position:absolute; left:0; right:0; bottom:0; padding:14px 14px 10px;
+    background:linear-gradient(0deg, rgba(0,0,0,.75), transparent); font-size:.78rem; color:var(--cream-dim);
+    opacity:0; transition:opacity .3s ease;
+  }
+  .gallery-grid figure:hover figcaption{opacity:1;}
+
+  .lightbox{
+    position:fixed; inset:0; background:rgba(10,2,3,.92); display:none; align-items:center; justify-content:center;
+    z-index:100; padding:30px;
+  }
+  .lightbox.open{display:flex;}
+  .lightbox img{max-width:90vw; max-height:85vh; border-radius:14px; box-shadow:0 20px 60px rgba(0,0,0,.6);}
+  .lightbox-close{position:absolute; top:26px; right:32px; color:var(--gold-light); font-size:2.2rem; cursor:pointer; line-height:1;}
+  .lightbox-nav{position:absolute; top:50%; transform:translateY(-50%); color:var(--gold-light); font-size:2.4rem; cursor:pointer; padding:10px 18px; user-select:none;}
+  .lightbox-prev{left:10px;} .lightbox-next{right:10px;}
+
+  /* ---------- REVIEWS CAROUSEL ---------- */
+  .reviews-carousel-wrap{
+    display:flex; align-items:center; gap:14px; max-width:1180px; margin:0 auto;
+  }
+  .reviews-viewport{overflow:hidden; flex:1; min-width:0;}
+  .reviews-track{display:flex; gap:22px; will-change:transform; transition:transform .5s cubic-bezier(.65,0,.35,1);}
+  .review-card{
+    flex:0 0 320px; background:linear-gradient(180deg, var(--panel-light), var(--panel));
+    border:1px solid rgba(240,185,11,.18); border-radius:18px; padding:26px 24px;
+    box-shadow:0 14px 30px rgba(0,0,0,.32); display:flex; flex-direction:column; min-height:230px;
+  }
+  .review-quote-mark{font-family:var(--font-en-display); font-size:2.6rem; color:var(--gold); line-height:1; opacity:.6; margin-bottom:4px;}
+  .review-stars{color:var(--gold-light); font-size:.85rem; letter-spacing:2px; margin-bottom:10px;}
+  .review-text{color:var(--cream); font-size:.9rem; line-height:1.65; flex:1;}
+  .review-author{
+    margin-top:16px; padding-top:14px; border-top:1px solid rgba(240,185,11,.16);
+    font-family:var(--font-en-display); color:var(--gold-light); font-size:.92rem; font-weight:600;
+  }
+  .rev-arrow{
+    flex:0 0 auto; width:46px; height:46px; border-radius:50%; border:1px solid rgba(240,185,11,.35);
+    background:var(--panel); color:var(--gold-light); font-size:1.1rem; cursor:pointer; display:flex;
+    align-items:center; justify-content:center; transition:background .2s ease, transform .2s ease;
+  }
+  .rev-arrow:hover{background:var(--gold); color:var(--bg-black); transform:scale(1.06);}
+  .reviews-dots{display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-top:26px;}
+  .reviews-dots .dot{width:7px; height:7px; border-radius:50%; background:rgba(240,185,11,.25); cursor:pointer; transition:all .25s ease; flex-shrink:0;}
+  .reviews-dots .dot.active{background:var(--gold); width:22px; border-radius:4px;}
+  @media (max-width: 640px){
+    .reviews-carousel-wrap{gap:8px;}
+    .review-card{flex:0 0 100%; width:100%; max-width:100%; padding:22px 20px;}
+    .rev-arrow{width:34px; height:34px; font-size:.85rem;}
+  }
+  @media (max-width: 900px) and (min-width: 641px){
+    .review-card{flex:0 0 46%;}
+  }
+
+  /* ---------- CONTACT / LOCATION ---------- */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:26px;}
+  .info-card{
+    background:var(--panel); border:1px solid rgba(240,185,11,.18); border-radius:22px; padding:36px;
+    box-shadow:0 14px 34px rgba(0,0,0,.35);
+  }
+  .info-card h3{color:var(--gold-light); font-size:1.3rem; margin-bottom:18px; display:flex; align-items:center; gap:10px;}
+  .info-row{display:flex; align-items:center; gap:14px; margin-bottom:16px;}
+  .info-row .ic{
+    width:44px; height:44px; border-radius:50%; background:rgba(240,185,11,.14); border:1px solid rgba(240,185,11,.3);
+    display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0;
+  }
+  .info-row div a, .info-row div p{color:var(--cream); font-weight:500;}
+  .info-row div span{display:block; font-size:.72rem; color:var(--cream-dim); text-transform:uppercase; letter-spacing:1px;}
+  .info-card .btn{margin-top:14px; width:100%; justify-content:center;}
+  /*.status-dot{display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--red); margin-right:2px; box-shadow:0 0 0 3px rgba(213,52,42,.25);}*/
+  .fine-print{font-size:.72rem; color:var(--cream-dim); opacity:.65; margin-top:12px; text-align:center; font-style:italic;}
+  .address-block{
+    background:rgba(240,185,11,.08); border:1px solid rgba(240,185,11,.22); border-radius:12px;
+    padding:12px 16px; font-size:.9rem; color:var(--cream); margin-bottom:14px; line-height:1.5;
+  }
+  /*
+  .map-visual{
+    height:150px; border-radius:16px; margin-bottom:18px; position:relative; overflow:hidden;
+    
+  }-->
+  .map-pin{font-size:2.4rem; animation:bounce 2.2s ease-in-out infinite;}
+  @keyframes bounce{0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);}}
+*/
+
+  /* ---------- CTA STRIP ---------- */
+  .cta-strip{
+    margin:0 24px; background:linear-gradient(120deg, var(--red-deep), var(--red)); border-radius:24px;
+    padding:46px 40px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;
+    box-shadow:0 20px 50px rgba(0,0,0,.4);
+  }
+  .cta-strip h3{color:var(--white); font-size:1.6rem;}
+  .cta-strip p{color:rgba(255,255,255,.85); margin-top:6px; font-weight:300;}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:50px 24px 30px; text-align:center; border-top:1px solid rgba(240,185,11,.12); margin-top:40px;}
+  footer img{width:56px; height:56px; border-radius:50%; margin:0 auto 12px; box-shadow:0 0 0 3px var(--gold);}
+  footer .fname{font-family:var(--font-en-display); color:var(--gold-light); font-size:1.1rem; margin-bottom:4px;}
+  footer .fsince{color:var(--cream-dim); font-size:.8rem; letter-spacing:1px; text-transform:uppercase; margin-bottom:18px;}
+  footer .fnote{color:var(--cream-dim); font-size:.78rem; opacity:.7;}
+
+  .fab-call{
+    position:fixed; bottom:22px; right:22px; z-index:60; background:var(--red); color:var(--white);
+    width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-size:1.5rem; box-shadow:0 10px 26px rgba(213,52,42,.5); animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{box-shadow:0 10px 26px rgba(213,52,42,.5);} 50%{box-shadow:0 10px 34px rgba(213,52,42,.85), 0 0 0 8px rgba(213,52,42,.12);}}
+
+  [data-reveal]{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  [data-reveal].in{opacity:1; transform:none;}
+
+  @media (max-width: 900px){
+    .about{grid-template-columns:1fr; padding:34px 24px;}
+    .about img{height:240px;}
+    .menu-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    nav.links{display:none;}
+    .burger{display:block;}
+    .gallery-grid{columns:2 200px;}
+  }
+  @media (max-width: 520px){
+    .navbar{padding:10px 16px;}
+    .brand img{width:42px; height:42px;}
+    .section{padding:56px 16px;}
+    .cta-strip{flex-direction:column; text-align:center;}
+    .gallery-grid{columns:2 160px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body class="lang-en">
+<div class="grain"></div>
+
+<!-- ================= NAV ================= -->
+<header>
+  <div class="navbar">
+    <a href="#top" class="brand">
+      <img src="assets/logo.png" alt="Sadananda Chats Center logo">
+      <div class="brand-text">
+        <strong>Sadananda Chats Center</strong>
+        <span data-en>Since 1991</span><span data-kn>1991 ರಿಂದ</span>
+      </div>
+    </a>
+    <nav class="links">
+      <a href="#about" data-en>About</a><a href="#about" data-kn>ನಮ್ಮ ಬಗ್ಗೆ</a>
+      <a href="#menu" data-en>Menu</a><a href="#menu" data-kn>ಮೆನು</a>
+      <a href="#gallery" data-en>Gallery</a><a href="#gallery" data-kn>ಗ್ಯಾಲರಿ</a>
+      <a href="#reviews" data-en>Reviews</a><a href="#reviews" data-kn>ಅಭಿಪ್ರಾಯ</a>
+      <a href="#visit" data-en>Visit Us</a><a href="#visit" data-kn>ಸಂಪರ್ಕಿಸಿ</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang-toggle">
+        <button class="active" id="btn-en" onclick="setLang('en')">EN</button>
+        <button id="btn-kn" onclick="setLang('kn')">ಕನ್ನಡ</button>
+      </div>
+      <a class="call-btn" href="tel:+919741110587">📞 <span data-en>Call</span><span data-kn>ಕರೆ</span></a>
+      <button class="burger" onclick="toggleMobile()">☰</button>
+    </div>
+  </div>
+  <nav class="links" id="mobileNav" style="display:none; flex-direction:column; padding:14px 24px 18px; gap:14px; background:var(--bg-maroon);">
+    <a href="#about" onclick="toggleMobile()"><span data-en>About</span><span data-kn>ನಮ್ಮ ಬಗ್ಗೆ</span></a>
+    <a href="#menu" onclick="toggleMobile()"><span data-en>Menu</span><span data-kn>ಮೆನು</span></a>
+    <a href="#gallery" onclick="toggleMobile()"><span data-en>Gallery</span><span data-kn>ಗ್ಯಾಲರಿ</span></a>
+    <a href="#reviews" onclick="toggleMobile()"><span data-en>Reviews</span><span data-kn>ಅಭಿಪ್ರಾಯ</span></a>
+    <a href="#visit" onclick="toggleMobile()"><span data-en>Visit Us</span><span data-kn>ಸಂಪರ್ಕಿಸಿ</span></a>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<div id="top" class="hero">
+  <div class="hero-inner">
+    <div class="medallion">
+      <img src="assets/logo.png" alt="Sadananda Chats Center">
+      <div class="est-badge"><span data-en>EST</span><span data-kn>ಸ್ಥಾ</span><b>1991</b></div>
+    </div>
+    <div class="eyebrow-ribbon">
+      <span data-en>Bangarpete Style Chaats</span>
+      <span data-kn>ಬಂಗಾರಪೇಟೆ ಶೈಲಿಯ ಚಾಟ್ಸ್</span>
+    </div>
+    <h1 class="title">
+      <span data-en>Sada<span class="hi">nanda</span> Chats Center</span>
+      <span data-kn>ಸದಾ<span class="hi">ನಂದ</span> ಚಾಟ್ಸ್ ಸೆಂಟರ್</span>
+    </h1>
+    <p class="tagline">
+      <span data-en>Crispy churmuri, tangy masala puri and grilled sandwiches — made fresh &amp; healthy, the same way since 1991.</span>
+      <span data-kn>ಗರಿಗರಿ ಚುರುಮುರಿ, ಘಮಘಮ ಮಸಾಲ ಪುರಿ ಮತ್ತು ಗ್ರಿಲ್ಡ್ ಸ್ಯಾಂಡ್ವಿಚ್ — 1991 ರಿಂದ ಅದೇ ಪ್ರೀತಿಯಿಂದ, ತಾಜಾ ಮತ್ತು ಆರೋಗ್ಯಕರವಾಗಿ ತಯಾರಿಸಲಾಗುತ್ತದೆ.</span>
+    </p>
+    <div class="hero-ctas">
+      <a href="#menu" class="btn btn-primary">🍽️ <span data-en>View Menu</span><span data-kn>ಮೆನು ನೋಡಿ</span></a>
+      <a href="https://maps.app.goo.gl/vvWDAiHc5AA2t4FJ6" target="_blank" rel="noopener" class="btn btn-outline">📍 <span data-en>Get Directions</span><span data-kn>ದಾರಿ ತೋರಿಸಿ</span></a>
+    </div>
+    <div class="stat-row">
+      <div class="stat-chip"><b>34+</b><span data-en>Years</span><span data-kn>ವರ್ಷಗಳು</span></div>
+      <div class="stat-chip"><b>40+</b><span data-en>Chaat Items</span><span data-kn>ಚಾಟ್ ಐಟಂಗಳು</span></div>
+      <div class="stat-chip"><b>₹35–200</b><span data-en>Per Person</span><span data-kn>ಒಬ್ಬರಿಗೆ</span></div>
+      <div class="stat-chip"><b><span class="status-dot"></span> 3:30pm</b><span data-en>Opens Today</span><span data-kn>ಇಂದು ತೆರೆಯುತ್ತದೆ</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<div class="section" id="about" data-reveal>
+  <div class="about">
+    <img src="assets/g5.jpg" alt="Sadananda Chats Center storefront">
+    <div>
+      <h2><span data-en>Our Story</span><span data-kn>ನಮ್ಮ ಕಥೆ</span></h2>
+      <p data-en>Since 1991, we’ve been serving Kaiwara with fresh, hygienic, and delicious chaats made 
+        with care. Once began as a simple neighbourhood chat spot has grown into a favourite place for friends, families, and generations of regulars.
+        From classic pani puri and masala puri to our unique nippat masala, sandwiches, and refreshing 
+        drinks, every bite is made fresh and served with a smile.</p>
+      <p data-kn>1991 ರಿಂದ, ನಾವು ಕೈವಾರದಲ್ಲಿ ತಾಜಾ, ಆರೋಗ್ಯಕರ ಮತ್ತು ರುಚಿಕರವಾದ ಚಾಟ್‌ಗಳನ್ನು ಎಚ್ಚರಿಕೆಯಿಂದ ತಯಾರಿಸಿ ನೀಡುತ್ತಿದ್ದೇವೆ. 
+        ಸರಳವಾದ ನೆರೆಹೊರೆಯ ಚಾಟ್ ತಾಣವಾಗಿ ಪ್ರಾರಂಭವಾದದ್ದು, ಸ್ನೇಹಿತರು, ಕುಟುಂಬಗಳು ಮತ್ತು ಪೀಳಿಗೆಯ ನಿಯಮಿತ ಅತಿಥಿಗಳಿಗೆ ನೆಚ್ಚಿನ ಸ್ಥಳವಾಗಿ ಬೆಳೆದಿದೆ.
+      ಕ್ಲಾಸಿಕ್ ಪಾನಿ ಪುರಿ ಮತ್ತು ಮಸಾಲ ಪುರಿಯಿಂದ ಹಿಡಿದು ನಮ್ಮ ವಿಶಿಷ್ಟವಾದ ನಿಪ್ಪತ್ ಮಸಾಲ, ಸ್ಯಾಂಡ್‌ವಿಚ್‌ಗಳು ಮತ್ತು ರಿಫ್ರೆಶ್ ಪಾನೀಯಗಳವರೆಗೆ, 
+      ಪ್ರತಿಯೊಂದು ತುತ್ತನ್ನು ತಾಜಾವಾಗಿ ತಯಾರಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ನಗುವಿನೊಂದಿಗೆ ಬಡಿಸಲಾಗುತ್ತದೆ.</p>
+      <p data-en>Every plate is built on one rule, printed right on our menu board: fresh &amp; 
+        healthy ingredients, every single time.</p><br><br>
+      <p data-kn>ನಮ್ಮ ಮೆನು ಬೋರ್ಡ್‌ನಲ್ಲೇ ಬರೆದಿರುವಂತೆ — ಪ್ರತಿ ಪ್ಲೇಟ್ ಕೂಡ ಒಂದೇ ನಿಯಮದ ಮೇಲೆ ತಯಾರಾಗುತ್ತದೆ: ಪ್ರತಿ ಬಾರಿಯೂ 
+        ತಾಜಾ ಮತ್ತು ಆರೋಗ್ಯಕರ ಪದಾರ್ಥಗಳು.</p>
+      <!--<div class="sign">— <span data-en>Team Sadananda</span><span data-kn>ತಂಡ ಸದಾನಂದ</span></div>-->
+    </div>
+  </div>
+</div>
+
+<!-- ================= MENU ================= -->
+<div class="section" id="menu">
+  <div class="section-head" data-reveal>
+    <div class="ribbon"><span data-en>The Menu</span><span data-kn>ಮೆನು</span></div>
+    <p class="section-sub" data-en>Everything on our board — pick your language above.</p><br>
+    <p class="section-sub" data-kn>ನಮ್ಮ ಬೋರ್ಡ್‌ನಲ್ಲಿರುವ ಎಲ್ಲಾ ಐಟಂಗಳು.</p>
+  </div>
+  <div class="wrap">
+    <div class="menu-grid">
+
+      <div class="menu-card" data-reveal>
+        <div class="menu-card-head"><span class="ic">🍿</span><span data-en>Bangarpete Chats</span><span data-kn>ಬಂಗಾರಪೇಟೆ ಚಾಟ್ಸ್</span></div>
+        <div class="menu-items">
+          <span class="menu-item" data-en>Masala Puri</span><span class="menu-item" data-kn>ಮಸಾಲ ಪುರಿ</span>
+          <span class="menu-item" data-en>Pani Puri</span><span class="menu-item" data-kn>ಪಾನಿ ಪುರಿ</span>
+          <span class="menu-item" data-en>Sev Puri</span><span class="menu-item" data-kn>ಸೇವ್ ಪುರಿ</span>
+          <span class="menu-item" data-en>Dahi Puri</span><span class="menu-item" data-kn>ದಹಿ ಪುರಿ</span>
+        </div>
+      </div>
+
+      <div class="menu-card" data-reveal>
+        <div class="menu-card-head"><span class="ic">🥤</span><span data-en>Chat Pat Churmuri</span><span data-kn>ಚಟ್ ಪಟ್ ಚುರುಮುರಿ</span></div>
+        <div class="menu-items">
+          <span class="menu-item" data-en>RR Bhel</span><span class="menu-item" data-kn>ಆರ್.ಆರ್. ಬೇಲ್</span>
+          <span class="menu-item" data-en>Kothimiri Bhel</span><span class="menu-item" data-kn>ಕೊತ್ತಮಿರಿ ಬೇಲ್</span>
+          <span class="menu-item" data-en>Green Chilli Bhel</span><span class="menu-item" data-kn>ಗ್ರೀನ್ ಚಿಲ್ಲ ಬೇಲ್</span>
+          <span class="menu-item" data-en>Cutlet Bhel</span><span class="menu-item" data-kn>ಕಟ್ ಲೆಟ್ ಬೇಲ್</span>
+          <span class="menu-item" data-en>Ghee Bhel</span><span class="menu-item" data-kn>ಗೀ ಬೇಲ್</span>
+          <span class="menu-item" data-en>Red Chilli Bhel</span><span class="menu-item" data-kn>ರೆಡ್ ಚಿಲ್ಲ ಬೇಲ್</span>
+        </div>
+      </div>
+
+      <div class="menu-card" data-reveal>
+        <div class="menu-card-head"><span class="ic">🌶️</span><span data-en>Masala Bites</span><span data-kn>ಮಸಾಲ ಬೈಟ್ಸ್</span></div>
+        <div class="menu-items">
+          <span class="menu-item" data-en>Nippat Masala</span><span class="menu-item" data-kn>ನಿಪ್ಪಟ್ ಮಸಾಲ</span>
+          <span class="menu-item" data-en>Tomato Slice</span><span class="menu-item" data-kn>ಟೊಮಟೊ ಸ್ಲೈಸ್</span>
+          <span class="menu-item" data-en>Onion Masala</span><span class="menu-item" data-kn>ಈರುಳ್ಳಿ ಮಸಾಲ</span>
+          <span class="menu-item" data-en>Ompudi Masala</span><span class="menu-item" data-kn>ಓಂಪುಡಿ ಮಸಾಲ</span>
+          <span class="menu-item" data-en>Moong Dal Masala</span><span class="menu-item" data-kn>ಹೆಸರುಬೇಳೆ ಮಸಾಲ</span>
+          <span class="menu-item" data-en>Boti Masala</span><span class="menu-item" data-kn>ಬೋಟಿ ಮಸಾಲ</span>
+          <span class="menu-item" data-en>Congress Masala</span><span class="menu-item" data-kn>ಕಾಂಗ್ರೇಸ್ ಮಸಾಲ</span>
+          <span class="menu-item" data-en>Peanut Masala</span><span class="menu-item" data-kn>ಪೀನಟ್ ಮಸಾಲ</span>
+          <span class="menu-item" data-en>Mixture Masala</span><span class="menu-item" data-kn>ಮಿಕ್ಸರ್ ಮಸಾಲ</span>
+          <span class="menu-item" data-en>Chips Masala</span><span class="menu-item" data-kn>ಚಿಪ್ಸ್ ಮಸಾಲ</span>
+          <span class="menu-item" data-en>Dahi Boondhi</span><span class="menu-item" data-kn>ಮೊಸರು ಬೂಂದಿ</span>
+          <span class="menu-item" data-en>Dahi Nippat</span><span class="menu-item" data-kn>ದಹಿ ನಿಪ್ಪಟ್</span>
+          <span class="menu-item" data-en>Bun Masala</span><span class="menu-item" data-kn>ಬನ್ ಮಸಾಲ</span>
+          <span class="menu-item" data-en>Baby Nippat Masala</span><span class="menu-item" data-kn>ಬೇಬಿ ನಿಪ್ಪಟ್ ಮಸಾಲ</span>
+        </div>
+      </div>
+
+      <div class="menu-card" data-reveal>
+        <div class="menu-card-head"><span class="ic">🥪</span><span data-en>Snacky Bites</span><span data-kn>ಸ್ನಾಕಿ ಬೈಟ್ಸ್</span></div>
+        <div class="menu-items">
+          <span class="menu-item" data-en>Veg Sandwich</span><span class="menu-item" data-kn>ವೆಜ್ ಸ್ಯಾಂಡ್ವಿಚ್</span>
+          <span class="menu-item" data-en>Corn Chilli</span><span class="menu-item" data-kn>ಕಾರ್ನ್ ಚಿಲ್ಲ</span>
+          <span class="menu-item" data-en>Veg Cheese</span><span class="menu-item" data-kn>ವೆಜ್ ಚೀಸ್</span>
+          <span class="menu-item" data-en>Club Cheese</span><span class="menu-item" data-kn>ಕ್ಲಬ್ ಚೀಸ್</span>
+          <span class="menu-item" data-en>Bombay Club</span><span class="menu-item" data-kn>ಬಾಂಬೆ ಕ್ಲಬ್</span>
+          <span class="menu-item" data-en>Butter Chocolate Sandwich</span><span class="menu-item" data-kn>ಬಟರ್ ಚಾಕೋ ಸ್ಯಾಂಡ್ವಿಚ್</span>
+        </div>
+      </div>
+
+      <div class="menu-card" style="grid-column:1 / -1;" data-reveal>
+        <div class="menu-card-head"><span class="ic">🧊</span><span data-en>Soda &amp; Masala Drinks</span><span data-kn>ಸೋಡ ತಂಪು ಪಾನೀಯಗಳು</span></div>
+        <div class="menu-items">
+          <span class="menu-item" data-en>Masala Cool Drinks (Pepsi, Coke, Bindu, Sprite)</span><span class="menu-item" data-kn>ಮಸಾಲ ತಂಪು ಪಾನೀಯಗಳು (ಪೆಪ್ಸಿ, ಕೋಕ್, ಬಿಂದು, ಸ್ಪ್ರೈಟ್)</span>
+          <span class="menu-item" data-en>Cocktail Masala</span><span class="menu-item" data-kn>ಕಾಕ್ಟೇಲ್ ಮಸಾಲ</span>
+          <span class="menu-item" data-en>Nannari Drink</span><span class="menu-item" data-kn>ನನ್ನಾರಿ ಡ್ರಿಂಕ್</span>
+          <span class="menu-item" data-en>Milk Nannari</span><span class="menu-item" data-kn>ಮಿಲ್ಕ್ ನನ್ನಾರಿ</span>
+          <span class="menu-item" data-en>Chilli Soda</span><span class="menu-item" data-kn>ಚಿಲ್ಲ ಸೋಡ</span>
+          <span class="menu-item" data-en>Desi Masala Soda</span><span class="menu-item" data-kn>ದೇಸಿ ಮಸಾಲ ಸೋಡ</span>
+          <span class="menu-item" data-en>Milk Shake</span><span class="menu-item" data-kn>ಮಿಲ್ಕ್ ಶೇಕ್</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ================= CTA STRIP ================= -->
+<div class="cta-strip" data-reveal>
+  <div>
+    <h3><span data-en>Craving chaat right now?</span><span data-kn>ಈಗಲೇ ಚಾಟ್ಸ್ ಬಯಸುತ್ತಿದ್ದೀರಾ?</span></h3>
+    <p><span data-en>Call ahead and we'll have it ready.</span><span data-kn>ಮೊದಲೇ ಕರೆ ಮಾಡಿ, ನಾವು ಸಿದ್ಧಪಡಿಸಿಡುತ್ತೇವೆ.</span></p>
+  </div>
+  <a href="tel:+919741110587" class="btn" style="background:var(--white); color:var(--red-deep);">📞 9741110587</a>
+</div>
+
+<!-- ================= GALLERY ================= -->
+<div class="section" id="gallery">
+  <div class="section-head" data-reveal>
+    <div class="ribbon"><span data-en>From Our Chaat Center</span><span data-kn>ನಮ್ಮ ಚಾಟ್ ಅಂಗಡಿಯಿಂದ</span></div>
+    <p class="section-sub" data-en>Tap any photo for a closer look.</p><br>
+    <p class="section-sub" data-kn>ಹತ್ತಿರದಿಂದ ನೋಡಲು ಫೋಟೋ ಒತ್ತಿ.</p>
+  </div>
+  <div class="wrap">
+    <div class="gallery-grid" id="galleryGrid">
+      <figure onclick="openLightbox(0)"><img src="assets/g1.jpg" alt="Grilled corn cheese sandwich" loading="lazy"><figcaption>Grilled Sandwich</figcaption></figure>
+      <figure onclick="openLightbox(1)"><img src="assets/g2.jpg" alt="Bhel plate with sev and pomegranate" loading="lazy"><figcaption>RR Bhel</figcaption></figure>
+      <figure onclick="openLightbox(2)"><img src="assets/g3.jpg" alt="Assorted chaat platter" loading="lazy"><figcaption>Chaat Platter</figcaption></figure>
+      <figure onclick="openLightbox(3)"><img src="assets/g4.jpg" alt="Masala cool drink with lemon" loading="lazy"><figcaption>Masala Cool Drink</figcaption></figure>
+      <figure onclick="openLightbox(4)"><img src="assets/g5.jpg" alt="Sadananda Chats Center storefront" loading="lazy"><figcaption>Our Store</figcaption></figure>
+      <figure onclick="openLightbox(5)"><img src="assets/g6.jpg" alt="Sev bhel with cucumber" loading="lazy"><figcaption>Sev Bhel</figcaption></figure>
+      <figure onclick="openLightbox(6)"><img src="assets/g7.jpg" alt="Club sandwich with slaw" loading="lazy"><figcaption>Bombay Club</figcaption></figure>
+      <figure onclick="openLightbox(7)"><img src="assets/g8.jpg" alt="Menu board close up" loading="lazy"><figcaption>Our Menu Board</figcaption></figure>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+  <span class="lightbox-nav lightbox-prev" onclick="navLightbox(-1)">&#10094;</span>
+  <img id="lightboxImg" src="" alt="">
+  <span class="lightbox-nav lightbox-next" onclick="navLightbox(1)">&#10095;</span>
+</div>
+
+<!-- ================= REVIEWS ================= -->
+<div class="section" id="reviews">
+  <div class="section-head" data-reveal>
+    <div class="ribbon"><span data-en>What People Say</span><span data-kn>ಜನರ ಅಭಿಪ್ರಾಯ</span>></div>
+    <p class="section-sub" data-en>Real words from regulars &amp; first-time visitors on Google.</p><br>
+    <p class="section-sub" data-kn>ಗೂಗಲ್‌ನಲ್ಲಿ ನಿಯಮಿತ ಮತ್ತು ಹೊಸ ಗ್ರಾಹಕರ ಅಭಿಪ್ರಾಯಗಳು.</p>
+  </div>
+  <div class="wrap">
+    <div class="reviews-carousel-wrap" data-reveal>
+      <button class="rev-arrow rev-prev" onclick="moveReview(-1)" aria-label="Previous review">&#10094;</button>
+      <div class="reviews-viewport" id="reviewsViewport">
+        <div class="reviews-track" id="reviewsTrack">
+          <!-- cards injected by JS -->
+        </div>
+      </div>
+      <button class="rev-arrow rev-next" onclick="moveReview(1)" aria-label="Next review">&#10095;</button>
+    </div>
+    <div class="reviews-dots" id="reviewsDots"></div>
+  </div>
+</div>
+
+<!-- ================= CONTACT / LOCATION ================= -->
+<div class="section" id="visit">
+  <div class="section-head" data-reveal>
+    <div class="ribbon"><span data-en>Visit Us</span><span data-kn>ನಮ್ಮನ್ನು ಭೇಟಿ ಮಾಡಿ</span></div>
+  </div>
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="info-card" data-reveal>
+        <h3>📞 <span data-en>Get in Touch</span><span data-kn>ಸಂಪರ್ಕಿಸಿ</span></h3>
+        <div class="info-row">
+          <div class="ic">📱</div>
+          <div>
+            <span data-en>Call / WhatsApp</span><span data-kn>ಕರೆ / ವಾಟ್ಸಪ್</span>
+            <a href="tel:+919741110587">9741110587</a>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="ic">🏆</div>
+          <div>
+            <span data-en>Established</span><span data-kn>ಸ್ಥಾಪನೆ</span>
+            <p>1991 &middot; <span data-en>34+ years of chaat</span><span data-kn>34+ ವರ್ಷಗಳ ಚಾಟ್ಸ್</span></p>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="ic">🕒</div>
+          <div>
+            <span data-en>Hours Today</span><span data-kn>ಇಂದಿನ ಸಮಯ</span>
+            <p><span class="status-dot"></span> <span data-en>Opens 3:30 PM</span><span data-kn>ಮಧ್ಯಾಹ್ನ 3:30ಕ್ಕೆ ತೆರೆಯುತ್ತದೆ</span></p>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="ic">₹</div>
+          <div>
+            <span data-en>Price Range</span><span data-kn>ಬೆಲೆ ಶ್ರೇಣಿ</span>
+            <p>₹35 – ₹200 <span data-en>per person</span><span data-kn>ಒಬ್ಬರಿಗೆ</span></p>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="ic">🥗</div>
+          <div>
+            <span data-en>Our Promise</span><span data-kn>ನಮ್ಮ ಭರವಸೆ</span>
+            <p data-en>Fresh &amp; healthy ingredients, always</p>
+            <p data-kn>ಯಾವಾಗಲೂ ತಾಜಾ ಮತ್ತು ಆರೋಗ್ಯಕರ ಪದಾರ್ಥಗಳು</p>
+          </div>
+        </div>
+        <a href="tel:+919741110587" class="btn btn-primary">📞 <span data-en>Call Now</span><span data-kn>ಈಗ ಕರೆ ಮಾಡಿ</span></a>
+        <p class="fine-print" data-en>Hours as reported by visitors on Google &middot; may vary on festivals</p>
+        <p class="fine-print" data-kn>ಸಮಯ ಗೂಗಲ್‌ನಲ್ಲಿ ಭೇಟಿ ನೀಡಿದವರು ವರದಿ ಮಾಡಿದಂತೆ &middot; ಹಬ್ಬಗಳಲ್ಲಿ ಬದಲಾಗಬಹುದು</p>
+      </div>
+
+      <div class="info-card" data-reveal>
+        <h3>📍 <span data-en>Find Us:</span><span data-kn>ನಮ್ಮ ಸ್ಥಳ</span></h3>
+        <div class="map-visual">
+          <div class="map-pin"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3882.0646524625117!2d77.98677099999999!3d13.3462544!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bb201a735a2d33b%3A0x711a8af29d91e235!2sSada%20Nanda%20Chats%20Center!5e0!3m2!1sen!2sin!4v1786963310439!5m2!1sen!2sin" width="300" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        </div>
+        <div class="address-block">
+          <span data-en>Kaiwara Rd, Chinthamani, Kaiwara, Karnataka 563128</span>
+          <span data-kn>ಕೈವಾರ ರಸ್ತೆ, ಚಿಂತಾಮಣಿ, ಕೈವಾರ, ಕರ್ನಾಟಕ 563128</span>
+        </div>
+        <p style="color:var(--cream-dim); font-size:.9rem; margin-bottom:16px;">
+          <span data-en>Tap below to open live directions to Sadananda Chats Center in Google Maps.</span>
+          <span data-kn>ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ಸದಾನಂದ ಚಾಟ್ಸ್ ಸೆಂಟರ್‌ಗೆ ದಾರಿ ತೋರಿಸಲು ಕೆಳಗೆ ಒತ್ತಿ.</span>
+        </p>
+        <a href="https://maps.app.goo.gl/vvWDAiHc5AA2t4FJ6" target="_blank" rel="noopener" class="btn btn-primary">🗺️ <span data-en>Open in Google Maps</span><span data-kn>ಗೂಗಲ್ ಮ್ಯಾಪ್ಸ್‌ನಲ್ಲಿ ತೆರೆಯಿರಿ</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <img src="assets/logo.png" alt="Sadananda Chats Center logo">
+  <div class="fname">Sadananda Chats Center</div>
+  <div class="fsince"><span data-en>Since 1991 &middot; Fresh &amp; Healthy</span><span data-kn>1991 ರಿಂದ &middot; ತಾಜಾ ಮತ್ತು ಆರೋಗ್ಯಕರ</span></div>
+  <div class="fnote">📞 9741110587 &nbsp;|&nbsp; <span data-en>Made with love, one plate of churmuri at a time.</span><span data-kn>ಪ್ರೀತಿಯಿಂದ ತಯಾರಿಸಲಾಗಿದೆ, ಒಂದೊಂದೇ ತಟ್ಟೆ ಚುರುಮುರಿಯಂತೆ.</span></div>
+</footer>
+
+<a href="tel:+919741110587" class="fab-call" aria-label="Call Sadananda Chats Center">📞</a>
+
+<script>
+  // ---------- language toggle ----------
+  function setLang(lang){
+    document.body.classList.remove('lang-en','lang-kn');
+    document.body.classList.add('lang-' + lang);
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-kn').classList.toggle('active', lang === 'kn');
+    try{ localStorage.setItem('sadananda-lang', lang); }catch(e){}
+  }
+  (function(){
+    try{
+      var saved = localStorage.getItem('sadananda-lang');
+      if(saved){ setLang(saved); }
+    }catch(e){}
+  })();
+
+  // ---------- mobile nav ----------
+  function toggleMobile(){
+    var nav = document.getElementById('mobileNav');
+    nav.style.display = (nav.style.display === 'none' || !nav.style.display) ? 'flex' : 'none';
+  }
+
+  // ---------- lightbox ----------
+  var galleryImages = [
+    {src:'assets/g1.jpg', alt:'Grilled corn cheese sandwich'},
+    {src:'assets/g2.jpg', alt:'Bhel plate with sev and pomegranate'},
+    {src:'assets/g3.jpg', alt:'Assorted chaat platter'},
+    {src:'assets/g4.jpg', alt:'Masala cool drink with lemon'},
+    {src:'assets/g5.jpg', alt:'Sadananda Chats Center storefront'},
+    {src:'assets/g6.jpg', alt:'Sev bhel with cucumber'},
+    {src:'assets/g7.jpg', alt:'Club sandwich with slaw'},
+    {src:'assets/g8.jpg', alt:'Menu board close up'}
+  ];
+  var currentIndex = 0;
+  function openLightbox(i){
+    currentIndex = i;
+    document.getElementById('lightboxImg').src = galleryImages[i].src;
+    document.getElementById('lightboxImg').alt = galleryImages[i].alt;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox(){
+    document.getElementById('lightbox').classList.remove('open');
+  }
+  function navLightbox(dir){
+    currentIndex = (currentIndex + dir + galleryImages.length) % galleryImages.length;
+    document.getElementById('lightboxImg').src = galleryImages[currentIndex].src;
+    document.getElementById('lightboxImg').alt = galleryImages[currentIndex].alt;
+  }
+  document.getElementById('lightbox').addEventListener('click', function(e){
+    if(e.target.id === 'lightbox'){ closeLightbox(); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(!document.getElementById('lightbox').classList.contains('open')) return;
+    if(e.key === 'Escape') closeLightbox();
+    if(e.key === 'ArrowRight') navLightbox(1);
+    if(e.key === 'ArrowLeft') navLightbox(-1);
+  });
+
+  // ---------- reviews carousel ----------
+  var reviews = [
+    {name:'Chandan K S', text:"Famous for their own unique taste. They serve different varieties of chats, sandwiches and masala drinks. Just 100m from Kaiwara bus stand and Kaiwara Thatha Yogi Narayana Temple."},
+    {name:'Saaketh', text:"A top spot for hygienic and tasty snacks with a wide variety of options. Perfect for hanging out with friends and family, offering a vibrant and welcoming atmosphere. The friendly owner and quick service make the experience even better."},
+    {name:'Ananth', text:"Sadananda Chats Centre offers delicious and hygienic snacks with an impressive variety. It's the best hangout spot for friends and family, thanks to its welcoming atmosphere and friendly, polite owner. The instant-made snacks ensure freshness, and the quick service is commendable."},
+    {name: 'Spoorthy A', text:"Absolutely loved my experience at Sadananda Chats Centre!  The snacks are fresh, hygienic, tasty, and made instantly, with a great variety to choose from. The quick service and friendly, polite owner make the place even better. It’s a perfect hangout spot with friends and family. Definitely a must-visit for all chat lovers! "},
+    {name:'Sushma S', text:"Uncle suggests chats as per our tastes and preferences — I tried masala puri, it tastes similar to our Bangarpete taste. The nippat masala was crispy and tangy, and the chakali masala was one of the most yummy chats I've had."},
+    {name:'Ashraf Ali', text:"One of the best chat shops in Kaiwara! The food is always fresh, tasty, and served with good hygiene. The pani puri, masala puri, and bhel puri are full of flavor. Prices are reasonable, and the quality is consistently good."},
+    {name:'Anmol Rao', text:"I have been living in Kaiwara as part of my medical training. The best chats I have probably had in my life. Absolutely slaps!!"},
+    {name:'Krishna Mane', text:"All home made ingredients and well maintained hygiene. We can't compare taste with anyone in Kaiwara. I personally highly recommend this place."},
+    {name:'Sandhya Kapuluru', text:"One of the best pani poori spots! Fresh, hygienic, and full of flavor. Highly recommended."},
+    {name:'Krishna Suri', text:"Sadananda Chats Centre offers delicious and hygienic snacks, very near to tourist places like Thattaiah Mutt and Amara Narayana temple."},
+    {name:'Govardhini Anakapalli', text:"Very good experience with this chat shop. The response time was fast, and the uncle was polite and professional. They understood my requirement and guided me properly."},
+    {name:'Varna Rani', text:"Super chats, and very tastefully made with hygienic and quality products. Everyone must taste this variety of snacks."},
+    {name:'Aradhya Sharma', text:"Uncle and aunty are both very sweet and kind. All the chats taste really nice. Our regular spot whenever we come to Kaiwara. Highly recommend."},
+    {name:'K Shwetha Shree', text:"Very nice to hang out. Sada uncle is very friendly. Place is very hygienic and chats are very tasty."},
+    {name:'Sachin M', text:"Operating since 1991 — tasty and hygienic. The owner does not compromise on taste. The moong dal masala is spicy and delicious, and the veg noodles are worth trying too."},
+    {name:'Sanjana Santosh', text:"Uncle and aunty are very sweet. And the chats are very tasty."},
+    {name:'Rakesh', text:"The greatest quality of chats, with the best taste, can be found there. I found very humble people there. Don't miss the awesome taste."},
+    {name:'Tejaswini M', text:"Known for its unique sandwiches & chats. I strongly advise you to try the bhel puri, nippat masala, curd boondi & 4-in-1 masala. The best chats offered for the lowest price."},
+    {name:'Lakshmi Krishnappa', text:"One of the best chat centres for chat lovers — all types of chats are superb tastewise. I never miss a visit whenever I go to Kaiwara."},
+    {name:'Manas Shanbagh', text:"Super yummy chats here — we tried pani puri, masala puri, boti masala (awesome) and nannari juice. Must visit when you're in Kolar or visit Kaiwara."},
+    {name:'Damodar K N', text:"My childhood was spent eating appetizing snacks here. They still always strive to provide delicious and satisfying options. This is my go-to place. Must try."}
+  ];
+
+  var reviewsTrack = document.getElementById('reviewsTrack');
+  var reviewsDots = document.getElementById('reviewsDots');
+  reviews.forEach(function(r){
+    var card = document.createElement('div');
+    card.className = 'review-card';
+    card.innerHTML =
+      '<div class="review-quote-mark">&ldquo;</div>' +
+      '<div class="review-stars">★★★★★</div>' +
+      '<p class="review-text">' + r.text + '</p>' +
+      '<div class="review-author">— ' + r.name + '</div>';
+    reviewsTrack.appendChild(card);
+  });
+
+  var revIndex = 0;
+  var revCardWidth = 0;
+  var revVisible = 1;
+  var revAutoplay;
+
+  function calcRevMetrics(){
+    var viewport = document.getElementById('reviewsViewport');
+    var card = reviewsTrack.querySelector('.review-card');
+    if(!card) return;
+    var style = getComputedStyle(reviewsTrack);
+    var gap = parseFloat(style.columnGap || style.gap || 22);
+    revCardWidth = card.getBoundingClientRect().width + gap;
+    revVisible = Math.max(1, Math.round(viewport.getBoundingClientRect().width / revCardWidth));
+    buildDots();
+    renderReviewPos(false);
+  }
+
+  function maxRevIndex(){
+    return Math.max(0, reviews.length - revVisible);
+  }
+
+  function buildDots(){
+    reviewsDots.innerHTML = '';
+    var count = maxRevIndex() + 1;
+    for(var i = 0; i < count; i++){
+      var d = document.createElement('div');
+      d.className = 'dot' + (i === revIndex ? ' active' : '');
+      d.onclick = (function(idx){ return function(){ revIndex = idx; renderReviewPos(true); restartAutoplay(); }; })(i);
+      reviewsDots.appendChild(d);
+    }
+  }
+
+  function renderReviewPos(animate){
+    reviewsTrack.style.transition = animate ? 'transform .5s cubic-bezier(.65,0,.35,1)' : 'none';
+    reviewsTrack.style.transform = 'translateX(-' + (revIndex * revCardWidth) + 'px)';
+    var dots = reviewsDots.querySelectorAll('.dot');
+    for(var di = 0; di < dots.length; di++){ dots[di].classList.toggle('active', di === revIndex); }
+  }
+
+  function moveReview(dir){
+    var mx = maxRevIndex();
+    revIndex += dir;
+    if(revIndex > mx) revIndex = 0;
+    if(revIndex < 0) revIndex = mx;
+    renderReviewPos(true);
+    restartAutoplay();
+  }
+
+  function restartAutoplay(){
+    clearInterval(revAutoplay);
+    revAutoplay = setInterval(function(){ moveReviewAuto(); }, 4000);
+  }
+  function moveReviewAuto(){
+    var mx = maxRevIndex();
+    revIndex = (revIndex >= mx) ? 0 : revIndex + 1;
+    renderReviewPos(true);
+  }
+
+  calcRevMetrics();
+  window.addEventListener('load', calcRevMetrics);
+  window.addEventListener('resize', calcRevMetrics);
+  restartAutoplay();
+
+  var revWrap = document.querySelector('.reviews-carousel-wrap');
+  if(revWrap){
+    revWrap.addEventListener('mouseenter', function(){ clearInterval(revAutoplay); });
+    revWrap.addEventListener('mouseleave', function(){ restartAutoplay(); });
+  }
+
+  // ---------- scroll reveal ----------
+  var revealEls = document.querySelectorAll('[data-reveal]');
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
